@@ -1,0 +1,21 @@
+
+
+services:
+  database :
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      PGDATA: /data/postgres
+
+    volumes:
+      - ./postgres:/data/postgres
+
+    ports:
+      - "127.0.0.1:5431:5432"
+
+    restart: always
+
+
+
